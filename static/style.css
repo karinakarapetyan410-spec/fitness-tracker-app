@@ -1,0 +1,962 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Arial', sans-serif;
+    background: #000000;
+    color: #00BFFF;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: #000000;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 70px;
+}
+
+/* Хедер */
+.header {
+    background: #000000;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #00BFFF;
+}
+
+.header h1 {
+    font-size: 24px;
+    color: #00BFFF;
+}
+
+/* Контент - центрирование */
+.content {
+    padding: 20px;
+    min-height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Центрирование карточек на главной странице */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: calc(100vh - 140px);
+    padding: 20px 0;
+}
+
+.dashboard-card {
+    width: 100%;
+    max-width: 320px;
+    margin: 15px auto;
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Карточки - ОДИНАКОВЫЙ РАЗМЕР */
+.card {
+    background: #1A1A1A;
+    border-radius: 20px;
+    border: 1px solid #00BFFF;
+    padding: 25px 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+    min-height: 160px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: #87CEFA;
+    box-shadow: 0 5px 15px rgba(0, 191, 255, 0.1);
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #00BFFF;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #00BFFF;
+}
+
+.card p {
+    font-size: 13px;
+    color: #87CEFA;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+/* Стили для страницы целей */
+.goals-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: calc(100vh - 140px);
+    padding: 20px 0;
+}
+
+.goals-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    color: #00BFFF;
+    animation: fadeInUp 0.5s ease;
+}
+
+.goals-card {
+    width: 100%;
+    max-width: 320px;
+    margin: 15px auto;
+    animation: fadeInUp 0.6s ease;
+}
+
+.goals-card .card {
+    min-height: 160px;
+    height: 160px;
+    justify-content: center;
+}
+
+.goals-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.goals-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.goals-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/* Стили для страницы профиля */
+.profile-container {
+    width: 100%;
+    padding: 20px 0;
+}
+
+.profile-container .card {
+    margin-bottom: 20px;
+    min-height: auto;
+    height: auto;
+    cursor: default;
+    text-align: left;
+}
+
+.profile-container .card h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.profile-container .card p {
+    margin-bottom: 10px;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.profile-container .card p strong {
+    display: inline-block;
+    width: 130px;
+    color: #00BFFF;
+}
+
+.profile-container .btn {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+/* Кнопки */
+.btn {
+    background: #1E90FF;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #00BFFF;
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    background: #1A1A1A;
+    border: 1px solid #00BFFF;
+    color: #00BFFF;
+}
+
+.btn-secondary:hover {
+    background: #2A2A2A;
+    transform: scale(1.02);
+}
+
+.btn-danger {
+    background: #FF4444;
+}
+
+.btn-danger:hover {
+    background: #FF6666;
+    transform: scale(1.02);
+}
+
+/* Формы */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #00BFFF;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1A1A1A;
+    border: 1px solid #00BFFF;
+    border-radius: 12px;
+    color: #00BFFF;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #87CEFA;
+    box-shadow: 0 0 5px rgba(0, 191, 255, 0.3);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #666;
+}
+
+/* Таймер */
+.timer-container {
+    text-align: center;
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #1A1A1A;
+    border: 8px solid #00BFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+}
+
+.timer-text {
+    font-size: 48px;
+    font-weight: bold;
+    color: #00BFFF;
+    font-family: monospace;
+}
+
+.timer-label {
+    font-size: 14px;
+    color: #87CEFA;
+    margin-top: 10px;
+}
+
+.timer-status {
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.timer-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.timer-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.timer-btn-start {
+    background: #00BFFF;
+    color: white;
+}
+
+.timer-btn-start:hover {
+    background: #1E90FF;
+    transform: scale(1.05);
+}
+
+.timer-btn-pause {
+    background: #FFA500;
+    color: white;
+}
+
+.timer-btn-pause:hover {
+    background: #FF8C00;
+    transform: scale(1.05);
+}
+
+.timer-btn-reset {
+    background: #FF4444;
+    color: white;
+}
+
+.timer-btn-reset:hover {
+    background: #FF6666;
+    transform: scale(1.05);
+}
+
+/* Упражнения - ФИКСИРОВАННЫЙ РАЗМЕР */
+.exercises-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.exercise-card {
+    background: #1A1A1A;
+    border-radius: 15px;
+    border: 1px solid #00BFFF;
+    margin-bottom: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    min-width: 280px;
+    max-width: 320px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+}
+
+.exercise-card:hover {
+    border-color: #87CEFA;
+    transform: translateX(2px);
+}
+
+.exercise-header {
+    display: flex;
+    padding: 12px;
+    gap: 12px;
+    height: 110px;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.exercise-animation {
+    width: 80px;
+    height: 80px;
+    background: #2A2A2A;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-top: 5px;
+    align-self: flex-start;
+}
+
+.exercise-animation img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.exercise-card:hover .exercise-animation img {
+    transform: scale(1.05);
+}
+
+.exercise-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    padding-top: 5px;
+}
+
+.exercise-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #00BFFF;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.exercise-desc {
+    font-size: 11px;
+    color: #87CEFA;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.exercise-timer {
+    background: #0A0A0A;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #333;
+    height: 50px;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+/* Карточки БЕЗ таймера - высота 160px */
+.exercise-card:not(:has(.exercise-timer)) {
+    height: 160px;
+}
+
+.exercise-card:not(:has(.exercise-timer)) .exercise-header {
+    height: 130px;
+    align-items: flex-start;
+}
+
+.exercise-card:not(:has(.exercise-timer)) .exercise-animation {
+    margin-top: 12px;
+}
+
+.exercise-time {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00BFFF;
+    font-family: monospace;
+}
+
+.exercise-timer-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.exercise-timer-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px;
+    transition: all 0.3s ease;
+    color: #00BFFF;
+}
+
+.exercise-timer-btn:hover {
+    transform: scale(1.1);
+    color: #87CEFA;
+}
+
+/* План питания */
+.meal-card {
+    background: #1A1A1A;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 3px solid #00BFFF;
+    transition: all 0.3s ease;
+}
+
+.meal-card:hover {
+    transform: translateX(3px);
+    border-left-color: #87CEFA;
+}
+
+.meal-type {
+    font-size: 14px;
+    font-weight: bold;
+    color: #00BFFF;
+    margin-bottom: 5px;
+}
+
+.meal-content {
+    font-size: 13px;
+    color: #87CEFA;
+    line-height: 1.5;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #1A1A1A;
+    border-radius: 20px;
+    border: 2px solid #00BFFF;
+    max-width: 90%;
+    width: 320px;
+    max-height: 80%;
+    overflow-y: auto;
+    padding: 20px;
+    animation: slideUp 0.3s ease;
+    margin: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.modal-header h3 {
+    color: #00BFFF;
+    font-size: 18px;
+    text-align: center;
+    width: 100%;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #00BFFF;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-body {
+    color: #87CEFA;
+    line-height: 1.6;
+    white-space: pre-line;
+    font-size: 14px;
+}
+
+/* Навигация */
+.nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 400px;
+    margin: 0 auto;
+    background: #1A1A1A;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 2px solid #00BFFF;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.nav-item {
+    text-align: center;
+    color: #00BFFF;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    flex: 1;
+}
+
+.nav-item:hover {
+    background: #2A2A2A;
+    transform: translateY(-2px);
+}
+
+.nav-item.active {
+    background: #2A2A2A;
+    border-bottom: 2px solid #00BFFF;
+}
+
+.nav-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.nav-label {
+    font-size: 11px;
+}
+
+/* Прогресс бар */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #1A1A1A;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #00BFFF;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00BFFF;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #87CEFA;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.pulse {
+    animation: pulse 1s infinite;
+}
+
+/* Утилиты */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.p-20 {
+    padding: 20px;
+}
+
+/* Статусы */
+.status-success {
+    color: #00FF00;
+}
+
+.status-warning {
+    color: #FFA500;
+}
+
+.status-error {
+    color: #FF4444;
+}
+
+.status-info {
+    color: #00BFFF;
+}
+
+/* Всплывающие уведомления */
+.toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1A1A1A;
+    border: 1px solid #00BFFF;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #00BFFF;
+    font-size: 14px;
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+    max-width: 80%;
+    text-align: center;
+}
+
+/* Адаптивность */
+@media (max-width: 400px) {
+    .app-container {
+        width: 100%;
+    }
+    
+    .card {
+        min-height: 145px;
+        height: 145px;
+        padding: 20px 15px;
+    }
+    
+    .card h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+    
+    .card p {
+        font-size: 12px;
+    }
+    
+    .profile-container .card {
+        min-height: auto;
+        height: auto;
+    }
+    
+    .profile-container .card p strong {
+        width: 110px;
+        font-size: 12px;
+    }
+    
+    .profile-container .card p {
+        font-size: 12px;
+    }
+    
+    .goals-title {
+        font-size: 20px;
+    }
+    
+    /* Адаптивность для упражнений */
+    .exercise-card {
+        min-width: 260px;
+        height: 170px;
+    }
+    
+    .exercise-header {
+        height: 100px;
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .exercise-animation {
+        width: 70px;
+        height: 70px;
+        margin-top: 3px;
+    }
+    
+    .exercise-name {
+        font-size: 15px;
+    }
+    
+    .exercise-desc {
+        font-size: 10px;
+    }
+    
+    .exercise-timer {
+        height: 45px;
+        padding: 8px 12px;
+    }
+    
+    .exercise-time {
+        font-size: 16px;
+    }
+    
+    .exercise-timer-btn {
+        font-size: 18px;
+    }
+    
+    .exercise-card:not(:has(.exercise-timer)) {
+        height: 145px;
+    }
+    
+    .exercise-card:not(:has(.exercise-timer)) .exercise-header {
+        height: 120px;
+    }
+    
+    .exercise-card:not(:has(.exercise-timer)) .exercise-animation {
+        margin-top: 8px;
+    }
+    
+    .timer-circle {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .timer-text {
+        font-size: 36px;
+    }
+    
+    .timer-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .timer-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 320px) {
+    .content {
+        padding: 15px;
+    }
+    
+    .card {
+        min-height: 135px;
+        height: 135px;
+        padding: 15px;
+    }
+    
+    .card h2 {
+        font-size: 16px;
+    }
+    
+    .card p {
+        font-size: 11px;
+    }
+    
+    .profile-container .card {
+        min-height: auto;
+        height: auto;
+    }
+    
+    .profile-container .card p strong {
+        width: 100px;
+        font-size: 11px;
+    }
+    
+    .profile-container .card p {
+        font-size: 11px;
+    }
+    
+    /* Адаптивность для упражнений */
+    .exercise-card {
+        min-width: 240px;
+        height: 160px;
+    }
+    
+    .exercise-header {
+        height: 90px;
+    }
+    
+    .exercise-animation {
+        width: 60px;
+        height: 60px;
+        margin-top: 3px;
+    }
+    
+    .exercise-name {
+        font-size: 14px;
+    }
+    
+    .exercise-desc {
+        font-size: 9px;
+    }
+    
+    .exercise-timer {
+        height: 40px;
+    }
+    
+    .exercise-time {
+        font-size: 14px;
+    }
+    
+    .exercise-card:not(:has(.exercise-timer)) {
+        height: 135px;
+    }
+    
+    .btn {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+}
